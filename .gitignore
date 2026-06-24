@@ -4,7 +4,7 @@ sistema.md/
 sistema.md
 .git/
 .git
-livros.txt/
-livros.txt
-lista.cpp/
-lista.cpp
+build/
+build
+CMake/
+CMake

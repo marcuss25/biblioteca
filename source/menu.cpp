@@ -4,6 +4,8 @@
 #include <limits>
 
 void Sistema::iniciarSistema() {
+    carregarLivros();
+
     int opcao;
 
     do {
@@ -12,6 +14,8 @@ void Sistema::iniciarSistema() {
         opcao = lerOpcao();
         opcoesMenu(opcao);
     } while(opcao != 0);
+    
+    salvarLivros();
 
     std::cout << "Saindo..." << std::endl;
 }
