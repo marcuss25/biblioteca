@@ -1,6 +1,5 @@
 #pragma once
 
-#include "class.h"
 #include <iostream>
 
 struct Livro {

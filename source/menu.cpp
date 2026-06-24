@@ -1,10 +1,13 @@
 #include "../headers/utils.h"
 #include "../headers/livro.h"
+#include "../headers/class.h"
+#include <limits>
 
 void Sistema::iniciarSistema() {
     int opcao;
 
     do {
+        limpar();
         exibirMenu();
         opcao = lerOpcao();
         opcoesMenu(opcao);
@@ -14,38 +17,51 @@ void Sistema::iniciarSistema() {
 }
 
 void Sistema::exibirMenu() {
-    limparTela();
-    std::cout << "=====BIBLIOTECA DE LIVROS=====" << std::endl;
+    std::cout << "Desenvolvido por marcuss25\n\n" << std::endl;
+    std::cout << "=====SISTEMA DE BIBLIOTECA=====" << std::endl;
     std::cout << "\nMenu: " << std::endl;
-    std::cout << "\n1-Cadastrar Livro" << std::endl;
-    std::cout << "2-Buscar Livro" << std::endl;
-    std::cout << "3-Listar Livros" << std::endl;
-    std::cout << "4-Emprestar Livro" << std::endl;
-    std::cout << "5-Devolver Livro" << std::endl;
+    std::cout << "\n1-Cadastrar" << std::endl;
+    std::cout << "2-Buscar" << std::endl;
+    std::cout << "3-Listar" << std::endl;
+    std::cout << "4-Acoes" << std::endl;
     std::cout << "0-Sair" << std::endl;
-    std::cout << "\nDigite uma opcao..." << std::endl;
+    std::cout << "\nDigite uma opcao: ";
 }
 
 int Sistema::lerOpcao() {
     int op;
-    std::cin >> op;
+    if (!(std::cin >> op)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        std::cout << "\nOpcao Invalida\n";
+        return -1;
+    }
+    
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    
+    return op;
 }
 
 void Sistema::opcoesMenu(int op) {
-    limparTela();
     switch (op) {
+        case 0:
+            break;
         case 1:
-            cadastroLivro();
+            livros.push_back(cadastroLivro());
+            proximoId++;
+            break;
         case 2:
             buscarLivro();
+            break;
         case 3:
+            listarLivros();
             break;
         case 4:
-            emprestarLivro();
-        case 5:
-            devolverLivro();
+            acoesLivro();
+            break;
         default:
             std::cout << "Opcao Invalida" << std::endl;
-            return;
+            break;
     }
 }

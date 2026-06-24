@@ -1,7 +1,6 @@
 #pragma once
 
-#include "class.h"
+#include <iostream>
 
-void limparTela() {
-    std::cout << "\033[2J\033[1;1H" << std::endl;
-}
+void limpar();
+void pausar();
